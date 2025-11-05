@@ -3,8 +3,27 @@ import WorldMap from './components/WorldMap';
 import FilterPanel from './components/FilterPanel';
 import InfoPanel from './components/InfoPanel';
 import Header from './components/Header';
-import { literaryFigures } from './data/literaryFigures';
+import { literaryFigures, LiteraryFigure } from './data/literaryFigures';
 import './styles/App.css';
+
+interface LocationWithFigures {
+  id?: string;
+  city: string;
+  country: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
+  significance?: string;
+  figures: {
+    name: string;
+    id: string;
+    color: string;
+    event: string;
+    year: number;
+    description: string;
+  }[];
+}
 
 /**
  * Main application component
@@ -12,20 +31,20 @@ import './styles/App.css';
  */
 function App() {
   // State for which figures are currently selected (array of figure IDs)
-  const [selectedFigures, setSelectedFigures] = useState(['all']);
+  const [selectedFigures, setSelectedFigures] = useState<string[]>(['all']);
 
   // State for currently selected location (to show info panel)
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [selectedLocation, setSelectedLocation] = useState<LocationWithFigures | null>(null);
 
   // Handle figure filter changes
-  const handleFilterChange = (figureIds) => {
+  const handleFilterChange = (figureIds: string[]) => {
     setSelectedFigures(figureIds);
     // Clear selected location when filter changes
     setSelectedLocation(null);
   };
 
   // Handle location marker click
-  const handleLocationClick = (location) => {
+  const handleLocationClick = (location: LocationWithFigures) => {
     setSelectedLocation(location);
   };
 
@@ -35,7 +54,7 @@ function App() {
   };
 
   // Get filtered figures based on selection
-  const getFilteredFigures = () => {
+  const getFilteredFigures = (): LiteraryFigure[] => {
     if (selectedFigures.includes('all')) {
       return literaryFigures;
     }

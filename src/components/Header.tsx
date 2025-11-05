@@ -4,7 +4,7 @@ import '../styles/Header.css';
 /**
  * Header component with title and description
  */
-const Header = () => {
+const Header: React.FC = () => {
   return (
     <header className="header">
       <div className="header-content">

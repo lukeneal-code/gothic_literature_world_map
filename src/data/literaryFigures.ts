@@ -3,7 +3,32 @@
  * Each figure includes their life journey with geographical locations and significant events
  */
 
-export const literaryFigures = [
+export interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+export interface Location {
+  id: string;
+  city: string;
+  country: string;
+  coordinates: Coordinates;
+  year: number;
+  event: string;
+  description: string;
+  significance: string;
+}
+
+export interface LiteraryFigure {
+  id: string;
+  name: string;
+  dates: string;
+  color: string;
+  summary: string;
+  locations: Location[];
+}
+
+export const literaryFigures: LiteraryFigure[] = [
   {
     id: 'poe',
     name: 'Edgar Allan Poe',
@@ -1195,11 +1220,25 @@ export const literaryFigures = [
   }
 ];
 
+export interface UniqueLocation {
+  coordinates: Coordinates;
+  city: string;
+  country: string;
+  figures: {
+    figureName: string;
+    figureId: string;
+    color: string;
+    event: string;
+    year: number;
+    description: string;
+  }[];
+}
+
 /**
  * Get unique locations across all figures (for map markers)
  */
-export const getAllUniqueLocations = () => {
-  const locationMap = new Map();
+export const getAllUniqueLocations = (): UniqueLocation[] => {
+  const locationMap = new Map<string, UniqueLocation>();
 
   literaryFigures.forEach(figure => {
     figure.locations.forEach(location => {
@@ -1212,7 +1251,7 @@ export const getAllUniqueLocations = () => {
           figures: []
         });
       }
-      locationMap.get(key).figures.push({
+      locationMap.get(key)!.figures.push({
         figureName: figure.name,
         figureId: figure.id,
         color: figure.color,

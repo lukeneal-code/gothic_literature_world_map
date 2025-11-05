@@ -1,11 +1,18 @@
 import { useState } from 'react';
+import { LiteraryFigure } from '../data/literaryFigures';
 import '../styles/FilterPanel.css';
+
+interface FilterPanelProps {
+  figures: LiteraryFigure[];
+  selectedFigures: string[];
+  onFilterChange: (figureIds: string[]) => void;
+}
 
 /**
  * FilterPanel component - allows users to filter which literary figures to display
  * Supports "All" option and individual figure selection
  */
-const FilterPanel = ({ figures, selectedFigures, onFilterChange }) => {
+const FilterPanel: React.FC<FilterPanelProps> = ({ figures, selectedFigures, onFilterChange }) => {
   const [isExpanded, setIsExpanded] = useState(true);
 
   // Handle "All" checkbox

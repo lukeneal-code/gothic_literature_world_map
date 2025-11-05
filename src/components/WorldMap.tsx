@@ -1,5 +1,6 @@
 import { MapContainer, TileLayer, Marker, Polyline, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
+import { LiteraryFigure } from '../data/literaryFigures';
 import 'leaflet/dist/leaflet.css';
 import '../styles/WorldMap.css';
 
@@ -16,14 +17,45 @@ let DefaultIcon = L.icon({
 
 L.Marker.prototype.options.icon = DefaultIcon;
 
+interface MapLocation {
+  id?: string;
+  city: string;
+  country: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
+  figures: {
+    name: string;
+    id: string;
+    color: string;
+    event: string;
+    year: number;
+    description: string;
+  }[];
+}
+
+interface WorldMapProps {
+  figures: LiteraryFigure[];
+  onLocationClick: (location: MapLocation) => void;
+  selectedLocation: MapLocation | null;
+}
+
+interface TravelPath {
+  figureId: string;
+  figureName: string;
+  color: string;
+  coordinates: [number, number][];
+}
+
 /**
  * WorldMap component - displays an interactive world map using Leaflet/React-Leaflet
  * Shows location markers and travel paths for significant places in literary figures' lives
  */
-const WorldMap = ({ figures, onLocationClick, selectedLocation }) => {
+const WorldMap: React.FC<WorldMapProps> = ({ figures, onLocationClick, selectedLocation }) => {
   // Collect all locations from filtered figures
-  const getMapLocations = () => {
-    const locationMap = new Map();
+  const getMapLocations = (): MapLocation[] => {
+    const locationMap = new Map<string, MapLocation>();
 
     figures.forEach(figure => {
       figure.locations.forEach(location => {
@@ -34,7 +66,7 @@ const WorldMap = ({ figures, onLocationClick, selectedLocation }) => {
             figures: []
           });
         }
-        locationMap.get(key).figures.push({
+        locationMap.get(key)!.figures.push({
           name: figure.name,
           id: figure.id,
           color: figure.color,
@@ -49,13 +81,13 @@ const WorldMap = ({ figures, onLocationClick, selectedLocation }) => {
   };
 
   // Get travel paths for each figure (chronological connections)
-  const getTravelPaths = () => {
+  const getTravelPaths = (): TravelPath[] => {
     return figures.map(figure => {
       // Sort locations by year
       const sortedLocations = [...figure.locations].sort((a, b) => a.year - b.year);
 
       // Create array of coordinates
-      const coordinates = sortedLocations.map(location => [
+      const coordinates: [number, number][] = sortedLocations.map(location => [
         location.coordinates.lat,
         location.coordinates.lng
       ]);

@@ -1,13 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import '../styles/InfoPanel.css';
 
+interface LocationWithFigures {
+  id?: string;
+  city: string;
+  country: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
+  significance?: string;
+  figures: {
+    name: string;
+    id: string;
+    color: string;
+    event: string;
+    year: number;
+    description: string;
+  }[];
+}
+
+interface InfoPanelProps {
+  location: LocationWithFigures | null;
+  onClose: () => void;
+}
+
 /**
  * InfoPanel component - displays detailed information about a selected location
  * Shows the location details and all associated literary figures' events
  */
-const InfoPanel = ({ location, onClose }) => {
-  const panelRef = useRef(null);
-  const contentRef = useRef(null);
+const InfoPanel: React.FC<InfoPanelProps> = ({ location, onClose }) => {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [hasScroll, setHasScroll] = useState(false);
 
   // Check if content is scrollable
