@@ -1,0 +1,120 @@
+/**
+ * Header component styles
+ */
+
+.header {
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-secondary),
+    var(--color-bg-primary)
+  );
+  border-bottom: 3px double var(--color-border);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  position: relative;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-accent-gold),
+    transparent
+  );
+  opacity: 0.3;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-accent-gold),
+    transparent
+  );
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  margin: var(--spacing-lg) 0 0 0;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.decorative-line {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 10%,
+    var(--color-border) 30%,
+    var(--color-accent-gold) 50%,
+    var(--color-border) 70%,
+    transparent 90%
+  );
+  margin-top: var(--spacing-lg);
+  position: relative;
+}
+
+.decorative-line::before,
+.decorative-line::after {
+  content: '❖';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-accent-gold);
+  font-size: 0.8rem;
+}
+
+.decorative-line::before {
+  left: 10%;
+}
+
+.decorative-line::after {
+  right: 10%;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .title {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+}

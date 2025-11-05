@@ -1,0 +1,277 @@
+/**
+ * WorldMap component styles - Leaflet integration with Gothic theme
+ */
+
+.world-map {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  position: relative;
+  background: var(--color-bg-primary);
+}
+
+/* Leaflet container */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-primary);
+  font-family: var(--font-body);
+}
+
+/* Custom marker icons */
+.custom-marker-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 600;
+}
+
+.custom-marker-icon:hover {
+  transform: scale(1.15);
+  filter: brightness(1.3);
+}
+
+/* Travel path polylines */
+.leaflet-interactive.leaflet-polyline {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.leaflet-interactive.leaflet-polyline:hover {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* Leaflet controls styling */
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  background: var(--color-bg-secondary) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+  font-family: var(--font-serif) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background: var(--color-bg-tertiary) !important;
+  border-color: var(--color-accent-gold) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(26, 26, 26, 0.8) !important;
+  color: var(--color-text-muted) !important;
+  font-size: 10px !important;
+  padding: 2px 5px !important;
+  border-top: 1px solid var(--color-border) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-accent-gold) !important;
+}
+
+/* Gothic tooltip styling (for hover) */
+.leaflet-tooltip.gothic-tooltip {
+  background: rgba(26, 26, 26, 0.95) !important;
+  border: 1px solid var(--color-accent-gold) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.8),
+              0 0 8px rgba(184, 134, 11, 0.3) !important;
+  padding: 6px 10px !important;
+  font-family: var(--font-body) !important;
+  color: var(--color-text-primary) !important;
+  font-size: 0.9rem !important;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.gothic-tooltip::before {
+  border-top-color: rgba(26, 26, 26, 0.95) !important;
+}
+
+.tooltip-content {
+  text-align: center;
+}
+
+.tooltip-content strong {
+  color: var(--color-accent-gold);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+/* Gothic popup styling (for click) */
+.leaflet-popup-content-wrapper {
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-secondary),
+    var(--color-bg-primary)
+  ) !important;
+  border: 2px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8),
+              0 0 10px rgba(184, 134, 11, 0.2) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  min-width: 200px !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-bg-primary) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: none !important;
+}
+
+/* Popup content styling */
+.popup-content {
+  padding: var(--spacing-md);
+}
+
+.popup-city {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--color-accent-gold);
+  margin: 0 0 var(--spacing-xs) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.popup-country {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-md) 0;
+  font-style: italic;
+}
+
+.popup-figures {
+  padding: var(--spacing-sm) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-sm);
+}
+
+.popup-figures strong {
+  display: block;
+  font-family: var(--font-serif);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.popup-figures ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.popup-figures li {
+  font-size: 0.85rem;
+  padding: var(--spacing-xs) 0;
+  line-height: 1.4;
+}
+
+.more-figures {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.popup-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: var(--spacing-xs) 0 0 0;
+  font-style: italic;
+}
+
+/* Close button styling */
+.leaflet-popup-close-button {
+  color: var(--color-text-secondary) !important;
+  font-size: 20px !important;
+  padding: 4px 8px !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--color-accent-gold) !important;
+  background: rgba(184, 134, 11, 0.1) !important;
+}
+
+/* Tile layer adjustments for dark theme */
+.leaflet-tile {
+  filter: brightness(0.85) contrast(1.1);
+}
+
+/* Animation for map load */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.world-map {
+  animation: fadeIn var(--transition-slow);
+}
+
+/* Loading state */
+.leaflet-container .leaflet-tile-pane {
+  transition: opacity var(--transition-normal);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .world-map {
+    min-height: 400px;
+  }
+
+  .popup-content {
+    padding: var(--spacing-sm);
+  }
+
+  .popup-city {
+    font-size: 1rem;
+  }
+
+  .leaflet-popup-content {
+    min-width: 180px !important;
+  }
+}
+
+/* Dark map adjustments */
+.leaflet-container .leaflet-control-attribution a {
+  text-decoration: none;
+}
+
+/* Custom scrollbar for popups if needed */
+.leaflet-popup-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leaflet-popup-content::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+.leaflet-popup-content::-webkit-scrollbar-thumb {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+/* Marker cluster styling if needed in future */
+.marker-cluster {
+  background: rgba(184, 134, 11, 0.6);
+  border: 2px solid var(--color-accent-gold);
+}
+
+.marker-cluster div {
+  background: rgba(184, 134, 11, 0.8);
+  color: var(--color-bg-primary);
+  font-family: var(--font-serif);
+  font-weight: 600;
+}

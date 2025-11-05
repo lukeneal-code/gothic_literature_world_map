@@ -1,0 +1,38 @@
+/**
+ * Main application layout styles
+ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container {
+  position: relative;
+  background: var(--color-bg-secondary);
+  border-left: 2px solid var(--color-border);
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 250px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
